@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoHighLevel Connection - InitiateSolar365</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full">
+        <!-- Logo/Brand -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full mb-4 card-shadow">
+                <img src="/images/logo.png" alt="Logo">
+            </div>
+            <h1 class="text-white text-2xl font-bold">InitiateSolar365</h1>
+            <p class="text-purple-100 text-sm">Connection with GoHighLevel</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="bg-white rounded-xl p-8 card-shadow">
+            <div id="loading-state" class="text-center hidden">
+                <div class="pulse-animation">
+                    <i class="fas fa-spinner fa-spin text-4xl text-purple-600 mb-4"></i>
+                </div>
+                <h2 class="text-xl font-semibold text-gray-800 mb-2">Connecting...</h2>
+                <p class="text-gray-600 text-sm">Redirecting to GoHighLevel for authorization</p>
+            </div>
+
+            <div id="main-content">
+                <div class="text-center mb-6">
+                    <i class="fas fa-link text-4xl text-purple-600 mb-4"></i>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">Connect with GoHighLevel</h2>
+                    <p class="text-gray-600 text-sm">
+                        Authorize the connection to obtain the necessary credentials for InitiateSolar365.
+                    </p>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <div class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        <span>Secure access to your GHL account</span>
+                    </div>
+                    <div class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        <span>Automatic token retrieval</span>
+                    </div>
+                    <div class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        <span>Simplified configuration</span>
+                    </div>
+                </div>
+
+                <button 
+                    id="connect-btn" 
+                    onclick="initiateConnection()"
+                    class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 flex items-center justify-center"
+                >
+                    <i class="fas fa-rocket mr-2"></i>
+                    Start Connection
+                </button>
+
+                <div id="error-message" class="hidden mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                        <span class="text-red-700 text-sm" id="error-text"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-6">
+            <p class="text-purple-100 text-xs">
+                © 2025 InitiateSolar365. Secure OAuth 2.0 connection
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Check for errors in URL parameters
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            
+            if (error) {
+                showError(getErrorMessage(error));
+            }
+        });
+
+        function initiateConnection() {
+            // Show loading state
+            document.getElementById('main-content').classList.add('hidden');
+            document.getElementById('loading-state').classList.remove('hidden');
+            
+            // Small delay for UX, then redirect
+            setTimeout(() => {
+                window.location.href = '/auth/initiate';
+            }, 1000);
+        }
+
+        function showError(message) {
+            document.getElementById('error-text').textContent = message;
+            document.getElementById('error-message').classList.remove('hidden');
+        }
+
+        function getErrorMessage(error) {
+            const errorMessages = {
+                'access_denied': 'Access denied. The user canceled the authorization.',
+                'no_code': 'The authorization code was not received.',
+                'token_exchange_failed': 'Error exchanging code for tokens.',
+                'invalid_request': 'Invalid request. Check the settings.',
+                'server_error': 'Server error. Please try again.'
+            };
+            
+            return errorMessages[error] || `Unknown error: ${error}`;
+        }
+    </script>
+</body>
+</html>
+
